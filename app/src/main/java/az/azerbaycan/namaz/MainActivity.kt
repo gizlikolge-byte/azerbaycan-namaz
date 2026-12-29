@@ -283,7 +283,7 @@ private fun QuranScreen() {
             Text("Surə: $sura / 114",Modifier.weight(1f),textAlign=TextAlign.Center,fontWeight=FontWeight.Bold)
             OutlinedButton(onClick={sura=(sura+1).coerceAtMost(114);load()},enabled=sura<114){Text("Sonrakı")}
         }
-        Button(onClick={load},modifier=Modifier.fillMaxWidth()) { Text(if(loading)"Yüklənir..." else "Surəni yüklə") }
+        Button(onClick={load()},modifier=Modifier.fillMaxWidth()) { Text(if(loading)"Yüklənir..." else "Surəni yüklə") }
         if(error.isNotBlank()) Text(error,color=Color.Red,fontSize=12.sp)
         if(verses.isEmpty()) Text("Surəni yükləmək üçün düyməyə toxunun. Tərcümə mənbəyi QuranEnc.com-dur.",color=Ink)
         LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp)) {
